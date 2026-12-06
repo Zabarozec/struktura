@@ -144,7 +144,7 @@ int main()
 		}
 
 
-
+		
 	}*/
 	//zad7
 	Osoba pierwsza;
