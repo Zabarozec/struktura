@@ -2,6 +2,7 @@
 //
 
 #include <iostream>
+#include <string>
 using namespace std;
 struct Zad1 {
 	int x;
@@ -48,6 +49,54 @@ struct Osoba {
 	string nazwisko;
 	DataUrodzenia a;
 
+};
+struct Punkt {
+	int x;
+	int y;
+
+};
+Punkt utworzPunkt(int x, int y) {
+	Punkt wspolrzedne;
+	wspolrzedne.x = x;
+	wspolrzedne.y = y;
+	return wspolrzedne;
+}
+void zad8() {
+	int x1, y1, x2, y2;
+	cout << "Podaj wspolrzedne pierwszego punktu " << endl;
+	cin >> x1 >> y1;
+	cout << "Podaj wspolrzedne drugiego punktu" << endl;
+	cin >> x2 >> y2;
+	Punkt p1 = utworzPunkt(x1, y1);
+	Punkt p2 = utworzPunkt(x2, y2);
+
+	cout << "Punkt pierwszy: (" << x1 <<" " << y1 << ") " << endl;
+	cout << "Punkt drugi: (" << x2 <<" " << y2 << ") " << endl;
+
+
+
+}
+struct Pracownik {
+	string imie;
+	string nazwisko;
+	double wynagrodzenie;
+};
+void podwyzka(Pracownik* osoba, double procent) {
+	cout << "Podaj o ile procent ma byc podwyzszone wynagrodzenie " << endl;
+	cin >> procent;
+	procent *= 0.01;
+	double podwyzka;
+	podwyzka = osoba->wynagrodzenie * procent;
+	cout << "Wynagrodzenie przed podwyzka: " << osoba->wynagrodzenie << endl;
+	cout << "Wynagrodzenie po podwyzce: " << osoba->wynagrodzenie + podwyzka;
+
+
+}
+struct Samochod {
+	string marka;
+	string model;
+	int rok;
+	double przebieg;
 };
 int main()
 { //zad1
@@ -145,7 +194,7 @@ int main()
 
 
 		
-	}*/
+	}
 	//zad7
 	Osoba pierwsza;
 	cout << "Podaj swoje imie: " << endl;
@@ -158,6 +207,33 @@ int main()
 	cout << "imie: " << pierwsza.imie << endl;
 	cout << "nazwisko: " << pierwsza.nazwisko << endl;
 	cout << "data urodzenia: " << pierwsza.a.rok <<  " " << pierwsza.a.miesiac << " " << pierwsza.a.dzien;
+	
+//zad8
+//zad8();
+//zad9
+double procent = 0.0;
+Pracownik osoba;
+cout << "Podaj imie, nazwisko oraz swoje wynagrodzenie" << endl;
+cin >> osoba.imie >> osoba.nazwisko >> osoba.wynagrodzenie;
+podwyzka(&osoba, procent);
+*/
+//zad10
+Samochod* dane = new Samochod;
+cout << "Podaj marke samochodu " << endl;
+getline(cin, dane->marka);
+cout << "Podaj model samochodu" << endl;
+getline(cin, dane->model);
+cout << "Podaj rok produkcji" << endl;
+cin >> dane->rok;
+cout << "Podaj przebieg" << endl;
+cin >> dane->przebieg;
+cout << "Dane samochodu" << endl;
+cout << "Marka: " << dane->marka << endl;
+cout << "Model: " << dane->model << endl;
+cout << "Rok produkcji: " << dane->rok << endl;
+cout << "Przebieg: " << dane->przebieg << endl;
+
+
 }
 
 // Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
