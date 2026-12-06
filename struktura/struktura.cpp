@@ -33,6 +33,22 @@ struct Produkt {
 	double cena;
 	int sztuki;
 };
+struct Student {
+	string imie;
+	string nazwisko;
+	double ocena;
+};
+struct DataUrodzenia {
+	int rok = 0;
+	int miesiac = 0;
+	int dzien = 0;
+};
+struct Osoba {
+	string imie;
+	string nazwisko;
+	DataUrodzenia a;
+
+};
 int main()
 { //zad1
 	/*
@@ -73,29 +89,75 @@ int main()
 	cout << druga.autor << endl;
 	cout << druga.rok << endl;
 	cout << druga.strony << endl;
-	*/
-	int tab[5];
-	Produkt produkt_1;
-	cout << "Podaj nazwe, cene i ilosc prouktu: ";
-	cin >> produkt_1.nazwa >> produkt_1.cena >> produkt_1.sztuki;
-	Produkt produkt_2;
-	cout << "Podaj nazwe, cene i ilosc prouktu: ";
-	cin >> produkt_2.nazwa >> produkt_2.cena >> produkt_2.sztuki;
-	cout << endl;
-	Produkt produkt_3;
-	cout << "Podaj nazwe, cene i ilosc prouktu: ";
-	cin >> produkt_3.nazwa >> produkt_3.cena >> produkt_3.sztuki;
-	cout << endl;
-	Produkt produkt_4;
-	cout << "Podaj nazwe, cene i ilosc prouktu: ";
-	cin >> produkt_4.nazwa >> produkt_4.cena >> produkt_4.sztuki;
-	Produkt produkt_5;
-	cout << endl;
-	cout << "Podaj nazwe, cene i ilosc prouktu: ";
-	cin >> produkt_5.nazwa >> produkt_5.cena >> produkt_5.sztuki;
-	double suma = produkt_1.cena + produkt_2.cena + produkt_3.cena + produkt_4.cena + produkt_5.cena;
+	//zad5
+	Produkt tab[5];
+	cout << "Podaj nazwe produktow: " << endl;
+	for (int i = 0; i < 5; i++) {
+		cout << "Produkt nr " << i + 1 << ": ";
+		cin >> tab[i].nazwa;
+	}
+	for (int i = 0; i < 5;i++) {
+		cout << "Podaj cene produktu o numerze " << i + 1 << endl;
+		cin >> tab[i].cena;
 
-	cout << "Laczna suma wartosci elementow wynosi " << suma;
+	}
+	for (int i = 0;i < 5;i++) {
+		cout << "Podaj ilosc sztuk produktu o numerze " << i + 1 << endl;
+		cin >> tab[i].sztuki;
+	}
+	double wartosc = 0.0;
+	cout << "===Asortyment===" << endl;
+	cout << "Nazwa  Cena  Ilosc " << endl;
+	for (int i = 0;i < 5;i++) {
+		cout << tab[i].nazwa << " ";
+		cout << tab[i].cena << "  ";
+		cout << tab[i].sztuki << endl;
+		wartosc += (tab[i].cena * tab[i].sztuki);
+	}
+
+	cout << "Laczna wartosc wszystkich produktow wynosi: " << wartosc;
+	//zad6
+	Student tab[5];
+	cout << "Podaj imie nazwisko oraz ocene koncowa kazdego studenta" << endl;
+	for (int i = 0; i < 5;i++) {
+		cout << "Student numer " << i + 1 << ": ";
+		cin >> tab[i].imie >> tab[i].nazwisko >> tab[i].ocena;
+	}
+	double suma = 0;
+	double max = 0.0;
+	int x;
+	for (int i = 0; i < 5;i++) {
+		suma += tab[i].ocena;
+		if (max < tab[i].ocena) {
+			max = tab[i].ocena;
+			x = i;
+		}
+	}
+
+	double srednia = suma / 5;
+	cout << "Student z najwyzsza srednia : " << tab[x].imie << " " << tab[x].nazwisko << endl;
+	cout << "Srednia wszystkich studentow wynosi: " << srednia << endl;
+	cout << "Studenci z ocena wyzsza od sredniej: " << endl;
+	for (int i = 0;i < 5;i++) {
+		if (tab[i].ocena > srednia) {
+			cout << tab[i].imie << " " << tab[i].nazwisko << endl;
+		}
+
+
+
+	}*/
+	//zad7
+	Osoba pierwsza;
+	cout << "Podaj swoje imie: " << endl;
+	cin >> pierwsza.imie;
+	cout << "Podaj swoje nazwisko: " << endl;
+	cin >> pierwsza.nazwisko;
+	cout << "Podaj swoja date urodzenia" << endl;
+	cin >> pierwsza.a.rok >> pierwsza.a.miesiac >> pierwsza.a.dzien;
+	cout << "Dane uzytkownika: " << endl;
+	cout << "imie: " << pierwsza.imie << endl;
+	cout << "nazwisko: " << pierwsza.nazwisko << endl;
+	cout << "data urodzenia: " << pierwsza.a.rok <<  " " << pierwsza.a.miesiac << " " << pierwsza.a.dzien;
 }
 
 // Uruchomienie programu: Ctrl + F5 lub menu Debugowanie > Uruchom bez debugowania
