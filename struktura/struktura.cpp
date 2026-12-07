@@ -98,6 +98,21 @@ struct Samochod {
 	int rok;
 	double przebieg;
 };
+struct Pracownik2 {
+	string imie;
+	string nazwisko;
+	double wynagrodzenie;
+};
+Produkt* znajdzprodukt(Produkt* tab, int n, string nazwa) {
+	
+	for (int i = 0; i < n; i++) {
+		if (tab[i].nazwa == nazwa) {
+			return &tab[i];
+		}
+		return nullptr;
+	}
+	
+}
 int main()
 { //zad1
 	/*
@@ -216,7 +231,7 @@ Pracownik osoba;
 cout << "Podaj imie, nazwisko oraz swoje wynagrodzenie" << endl;
 cin >> osoba.imie >> osoba.nazwisko >> osoba.wynagrodzenie;
 podwyzka(&osoba, procent);
-*/
+
 //zad10
 Samochod* dane = new Samochod;
 cout << "Podaj marke samochodu " << endl;
@@ -233,6 +248,46 @@ cout << "Model: " << dane->model << endl;
 cout << "Rok produkcji: " << dane->rok << endl;
 cout << "Przebieg: " << dane->przebieg << endl;
 
+//zad11
+cout << "Podaj liczbe pracownikow " << endl;
+int x;
+cin >> x;
+Pracownik2* tab = new Pracownik2[x];
+for (int i = 0; i < x; i++) {
+	cout << "Podaj dane pracownika numer " << i + 1 << endl;
+	cin >> tab[i].imie >> tab[i].nazwisko >> tab[i].wynagrodzenie;
+}
+double suma = 0.0;
+double y = 0.0;
+for (int i = 0;i < x;i++) {
+	suma += tab[i].wynagrodzenie;
+	y++;
+}
+double srednia = suma / y;
+cout << "Srednie wynagrodzenie wszystkich pracownikow wynosi: " << srednia << endl;
+delete[] tab; */
+//zad12
+int n;
+cout << "Podaj ilosc roznych produktow w magazynie" << endl;
+cin >> n;
+Produkt* tab = new Produkt[n];
+for (int i = 0; i < n;i++) {
+	cout << "Podaj nazwe, cene oraz ilosc produktu numer " << i + 1 << endl;
+	
+	cin >> tab[i].nazwa >> tab[i].cena >> tab[i].sztuki;
+}
+cout << "Podaj nazwe szukanego produktu" << endl;
+string nazwa;
+cin >> nazwa;
+Produkt* szukany = znajdzprodukt(tab, n, nazwa);
+if (szukany != nullptr) {
+	cout << "Dane produktu o nazwie: " << szukany->nazwa << endl;
+	cout << "Cena: " << szukany->cena << endl;
+	cout << "Ilosc w sztukach: " << szukany->sztuki;
+}
+else {
+	cout << "Nie znaleziono takiego produktu" << endl;
+}
 
 }
 
